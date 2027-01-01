@@ -4,7 +4,7 @@ Rust WebAssembly plugin connecting Discord Phoenix (via Sunbird's `sunbird:plugi
 
 ## Runtime Compatibility
 
-`discord-mcp.wasm` targets the upstream `sunbird:plugin@0.1.0` WIT ABI (21 verified interfaces) and runs automatically on both official [`sunbird-tools/sunbird`](https://github.com/sunbird-tools/sunbird) and [`Estereg/sunbird`](https://github.com/Estereg/sunbird) (pending [PR #1129](https://github.com/sunbird-tools/sunbird/pull/1129)). Runtime capabilities are detected at startup with no manual switch.
+`discord-mcp.wasm` targets the upstream `sunbird:plugin@0.1.0` WIT ABI (21 verified interfaces) and runs automatically on both official [`sunbird-tools/sunbird`](https://github.com/sunbird-tools/sunbird) and [`Estereg/sunbird`](https://github.com/Estereg/sunbird) (pending [PR #1181](https://github.com/sunbird-tools/sunbird/pull/1181)). Runtime capabilities are detected at startup with no manual switch.
 
 Build and install against either Sunbird checkout:
 

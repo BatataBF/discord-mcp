@@ -6,7 +6,7 @@
 
 `discord-mcp.wasm` targets the standard upstream `sunbird:plugin@0.1.0` ABI (21 verified WIT interfaces) and probes the installed `libphoenix` loader at startup. No manual toggle is required.
 
-| Capability | Official Sunbird (`sunbird-tools/sunbird`) | Enhanced Fork (`Estereg/sunbird`, [PR #1129](https://github.com/sunbird-tools/sunbird/pull/1129)) |
+| Capability | Official Sunbird (`sunbird-tools/sunbird`) | Enhanced Fork (`Estereg/sunbird`, [PR #1181](https://github.com/sunbird-tools/sunbird/pull/1181)) |
 | :--- | :--- | :--- |
 | All 299 Phoenix MCP tools, 63 RPC hooks, 60 Gateway events, SQLite cache | Full support | Full support |
 | Inline hover actions (`Translate`, `Summarize`, `Ask AI`) and Channel Digest | Full support | Full support |
@@ -53,7 +53,7 @@ The script compiles the WASM component in release mode and, on Linux/macOS when 
 
 ## Optional: Installing the Enhanced Fork Loader
 
-Until [PR #1129](https://github.com/sunbird-tools/sunbird/pull/1129) merges upstream, you can build `phoenix-loader` from [`Estereg/sunbird`](https://github.com/Estereg/sunbird) to unlock docked sidebars, bare `Enter` submit, mouse occlusion, and live composer theme sync:
+Until [PR #1181](https://github.com/sunbird-tools/sunbird/pull/1181) merges upstream, you can build `phoenix-loader` from [`Estereg/sunbird`](https://github.com/Estereg/sunbird) to unlock docked sidebars, bare `Enter` submit, mouse occlusion, and live composer theme sync:
 
 ```bash
 git clone https://github.com/Estereg/sunbird.git
@@ -81,7 +81,7 @@ cargo build --release -p phoenix-loader
 cp -f target/release/libphoenix.dylib "$HOME/Library/Application Support/Sunbird/libphoenix.dylib"
 ```
 
-Disable **Auto-Update** under **Settings > Sunbird > Updater** (or set `auto_update=false` in `launcher.conf`) so the launcher keeps your fork build. Once PR #1129 merges, official Sunbird releases will enable these capabilities automatically.
+Disable **Auto-Update** under **Settings > Sunbird > Updater** (or set `auto_update=false` in `launcher.conf`) so the launcher keeps your fork build. Once PR #1181 merges, official Sunbird releases will enable these capabilities automatically.
 
 ## Plugin Features
 

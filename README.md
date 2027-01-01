@@ -17,7 +17,7 @@
 
 `discord-mcp` connects AI coding agents and in-client AI workflows directly to your signed-in **Discord Phoenix** desktop session via **Sunbird** (`sunbird:plugin@0.1.0`) from a single pure-Rust binary, with **no Node.js runtime**, **no Discord bot setup**, and **zero Discord user token extraction**.
 
-It works automatically on both official [`sunbird-tools/sunbird`](https://github.com/sunbird-tools/sunbird) and [`Estereg/sunbird`](https://github.com/Estereg/sunbird) (pending [PR #1129](https://github.com/sunbird-tools/sunbird/pull/1129)).
+It works automatically on both official [`sunbird-tools/sunbird`](https://github.com/sunbird-tools/sunbird) and [`Estereg/sunbird`](https://github.com/Estereg/sunbird) (pending [PR #1181](https://github.com/sunbird-tools/sunbird/pull/1181)).
 
 > Looking for a standard Bot API MCP server instead? Community projects like [`SaseQ/discord-mcp`](https://github.com/SaseQ/discord-mcp), [`wjrosa/discord-mcp`](https://github.com/wjrosa/discord-mcp), and [`ExilProductions/discord-mcp`](https://github.com/ExilProductions/discord-mcp) already cover Discord Bot tokens well. `discord-mcp` focuses exclusively on native **Discord Phoenix + Sunbird** integration.
 

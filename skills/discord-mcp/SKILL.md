@@ -7,7 +7,7 @@ description: Control Discord Phoenix via the pure-Rust discord-mcp bridge, the 2
 
 The local loopback bridge runs on `http://127.0.0.1:7842` (via `discord-mcp bridge`), authenticated with a 256-bit Bearer token stored at `~/.config/sunbird-orca/bridge.token` on Linux/macOS (`0600`) or `%APPDATA%\sunbird-orca\bridge.token` on Windows (owner-only ACL). It communicates with the `discord-mcp.wasm` Sunbird plugin running inside Discord Phoenix without touching Discord tokens.
 
-The plugin works automatically on **both** official [`sunbird-tools/sunbird`](https://github.com/sunbird-tools/sunbird) (floating AI workspace, Send button, clickable link/image pills) and the enhanced fork [`Estereg/sunbird`](https://github.com/Estereg/sunbird) (right-docked resizable sidebar, bare `Enter` submit, GPUI mouse occlusion, native `discord://` handoff, and composer theme sync, pending [PR #1129](https://github.com/sunbird-tools/sunbird/pull/1129)).
+The plugin works automatically on **both** official [`sunbird-tools/sunbird`](https://github.com/sunbird-tools/sunbird) (floating AI workspace, Send button, clickable link/image pills) and the enhanced fork [`Estereg/sunbird`](https://github.com/Estereg/sunbird) (right-docked resizable sidebar, bare `Enter` submit, GPUI mouse occlusion, native `discord://` handoff, and composer theme sync, pending [PR #1181](https://github.com/sunbird-tools/sunbird/pull/1181)).
 
 ## Interfaces
 
