@@ -1,0 +1,17 @@
+target/
+dist/
+backups/
+.env
+.env.*
+!.env.example
+*.token
+*.wasm
+*.so
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+tmp/
+*.profraw
+*.profdata
+

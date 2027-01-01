@@ -1,0 +1,50 @@
+name: Bug Report
+description: Report a bug, crash, or compatibility issue in discord-mcp
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue clearly and what you expected to happen.
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Rust host (mcp / mcp-http)
+        - Rust host (bridge / cli / doctor)
+        - Phoenix + Sunbird WASM plugin
+        - AI provider integration (ai_runner)
+        - Local media / file picker (media_*)
+        - Build / Installer scripts
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Linux
+        - Windows 10 / 11
+        - macOS
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run `...`
+        2. Send `...`
+        3. Observe error `...`
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics (`discord-mcp doctor`)
+      description: Paste relevant logs or `discord-mcp doctor` output. Remove any personal paths or secrets first.
+      render: text

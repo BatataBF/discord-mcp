@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 460" width="1080" height="460" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">discord-mcp Architecture (Discord Phoenix + Sunbird)</title>
+  <desc id="arch-desc">Pure-Rust discord-mcp host binary connecting AI coding agents and CLI over stdio or Streamable HTTP to an authenticated loopback bridge paired with the discord-mcp.wasm Sunbird plugin inside Discord Phoenix.</desc>
+  <defs>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0969DA"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A7F37"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1080" height="460" rx="16" fill="#FFFFFF"/>
+  <rect x="1" y="1" width="1078" height="458" rx="15" fill="none" stroke="#D0D7DE" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1F2328">discord-mcp: Pure-Rust Host &amp; Sunbird WASM Bridge</text>
+  <text x="36" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#59636E">Built exclusively for Discord Phoenix + Sunbird · 299 MCP tools · Loopback-only IPC · Zero token extraction</text>
+
+  <!-- Badge -->
+  <rect x="876" y="26" width="168" height="30" rx="15" fill="#FFF8F2" stroke="#BC4C00" stroke-width="1.2"/>
+  <text x="960" y="45" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#BC4C00">Pure Rust · WASM ABI</text>
+
+  <!-- Column 1: AI Coding Agents & CLI -->
+  <rect x="36" y="102" width="248" height="270" rx="12" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1.4"/>
+  <text x="56" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0969DA">MCP Clients &amp; CLI</text>
+  <text x="56" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636E">Agents, IDEs &amp; Shell Workflows</text>
+
+  <rect x="52" y="168" width="216" height="58" rx="8" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="66" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1F2328">AI Coding Agents</text>
+  <text x="66" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E">Claude, Codex, T3, Orca, Cursor, OpenCode</text>
+
+  <rect x="52" y="238" width="216" height="52" rx="8" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="66" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1F2328">Streamable HTTP + SSE</text>
+  <text x="66" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E">127.0.0.1:7843 · Bearer + Origin check</text>
+
+  <rect x="52" y="302" width="216" height="52" rx="8" fill="#FFFFFF" stroke="#D8DEE4"/>
+  <text x="66" y="324" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1F2328">Direct CLI &amp; Doctor</text>
+  <text x="66" y="342" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E">discord-mcp cli / doctor</text>
+
+  <!-- Arrow Col1 -> Col2 -->
+  <line x1="284" y1="237" x2="352" y2="237" stroke="#0969DA" stroke-width="2" marker-end="url(#arrow-accent)"/>
+  <text x="318" y="226" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#0969DA">JSON-RPC</text>
+  <text x="318" y="253" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#59636E">stdio / HTTP</text>
+
+  <!-- Column 2: Single Rust Binary -->
+  <rect x="356" y="102" width="332" height="270" rx="12" fill="#FFF8F2" stroke="#BC4C00" stroke-width="1.6"/>
+  <text x="376" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#BC4C00">discord-mcp (Single Rust Binary)</text>
+  <text x="376" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636E">mcp · mcp-http · bridge · cli · doctor</text>
+
+  <rect x="372" y="168" width="300" height="58" rx="8" fill="#FFFFFF" stroke="#E5D5C5"/>
+  <text x="386" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1F2328">MCP Server &amp; Toolset Filter</text>
+  <text x="386" y="209" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E">299 tools · --toolset core (18) · confirm guards</text>
+
+  <rect x="372" y="236" width="300" height="58" rx="8" fill="#FFFFFF" stroke="#E5D5C5"/>
+  <text x="386" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1F2328">Authenticated Loopback Bridge</text>
+  <text x="386" y="277" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E">127.0.0.1:7842 · 256-bit Bearer · SSRF/SQL policy</text>
+
+  <rect x="372" y="304" width="300" height="52" rx="8" fill="#FFFFFF" stroke="#E5D5C5"/>
+  <text x="386" y="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1F2328">Local AI Runner &amp; Media Capture</text>
+  <text x="386" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E">21 AI CLI/Desktop providers · File picker · Media</text>
+
+  <!-- Arrow Col2 <-> Col3 -->
+  <line x1="688" y1="237" x2="764" y2="237" stroke="#1A7F37" stroke-width="2" marker-start="url(#arrow-green)" marker-end="url(#arrow-green)"/>
+  <text x="726" y="224" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#1A7F37">Loopback RPC</text>
+  <text x="726" y="254" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#59636E">Bearer + SSE</text>
+
+  <!-- Column 3: Discord Phoenix + Sunbird -->
+  <rect x="768" y="102" width="276" height="270" rx="12" fill="#F0FFF4" stroke="#1A7F37" stroke-width="1.6"/>
+  <text x="788" y="132" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1A7F37">Discord Phoenix + Sunbird</text>
+  <text x="788" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#59636E">discord-mcp.wasm (sunbird:plugin@0.1.0)</text>
+
+  <rect x="784" y="168" width="244" height="58" rx="8" fill="#FFFFFF" stroke="#C2E7CB"/>
+  <text x="798" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1F2328">63 Native Sunbird RPC Hooks</text>
+  <text x="798" y="209" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E">21 WIT interfaces · Active session only</text>
+
+  <rect x="784" y="236" width="244" height="58" rx="8" fill="#FFFFFF" stroke="#C2E7CB"/>
+  <text x="798" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1F2328">Live Gateway &amp; SQLite Cache</text>
+  <text x="798" y="277" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E">60 dispatch events · Read-only stores::sql</text>
+
+  <rect x="784" y="304" width="244" height="52" rx="8" fill="#FFFFFF" stroke="#C2E7CB"/>
+  <text x="798" y="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1F2328">In-Client AI Assistant &amp; Digests</text>
+  <text x="798" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#59636E">Official Sunbird + Estereg/sunbird fork</text>
+
+  <!-- Footer trust boundary strip -->
+  <rect x="36" y="394" width="1008" height="44" rx="10" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <text x="56" y="421" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#59636E">
+    <tspan fill="#1A7F37" font-weight="700">Trust Boundary:</tspan> Zero user token extraction · Constant-time Bearer auth · Route, SSRF &amp; SQL allowlists · Secret-stripped child processes
+  </text>
+</svg>

@@ -1,0 +1,28 @@
+[package]
+name = "discord-mcp-host"
+version = "1.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+description = "Pure Rust Discord Phoenix + Sunbird MCP server, Streamable HTTP host, local bridge, CLI, and AI runner"
+
+[[bin]]
+name = "discord-mcp"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "io-std", "time", "sync", "process", "fs", "signal"] }
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+uuid = { version = "1", features = ["v4"] }
+subtle = "2"
+base64 = "0.22"
+ring = "0.17"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

@@ -1,0 +1,30 @@
+name: Feature Request
+description: Suggest an improvement, new Discord endpoint, or AI provider integration
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Use Case
+      description: What problem does this solve or what workflow would it improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe how you envision this working.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Phoenix / Sunbird Plugin & UI
+        - MCP Protocol / Toolsets
+        - Local Bridge / Media
+        - AI Providers
+        - Documentation / DX
+    validations:
+      required: true
