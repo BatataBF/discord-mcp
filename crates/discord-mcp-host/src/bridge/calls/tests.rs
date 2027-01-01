@@ -524,7 +524,10 @@ impl Programs {
                 "speech",
                 format!("echo \"speech $(cat)\" >> {log}; echo RIFF > \"$1\""),
             ),
-            ("silent", format!("echo silent >> {log}; exit 3")),
+            (
+                "silent",
+                format!("echo silent >> {log}; echo 'model missing' >&2; exit 3"),
+            ),
             (
                 "paplay",
                 format!("for f; do :; done; echo \"play $(cat \"$f\")\" >> {log}; {play}"),
@@ -606,7 +609,8 @@ async fn calls_nobody_with_a_message_it_cannot_play() {
         body["error"]
             .as_str()
             .unwrap()
-            .contains("Nobody was called"),
+            .contains("Nobody was called")
+            && body["error"].as_str().unwrap().contains("model missing"),
         "{body}"
     );
     let speech = programs.path("speech");
@@ -617,6 +621,7 @@ async fn calls_nobody_with_a_message_it_cannot_play() {
     let (status, body) = fixture.start_with(json!({"text": "hi"})).await;
     assert_eq!(status, 409, "{body}");
     assert_eq!(programs.files(), 0);
+    assert_eq!(programs.log(), ["silent"]);
     assert!(fixture.asked.lock().unwrap().is_empty());
 
     // None of them counts as a call.

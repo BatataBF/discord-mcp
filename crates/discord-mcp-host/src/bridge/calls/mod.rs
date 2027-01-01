@@ -738,6 +738,22 @@ async fn sound(state: &Arc<AppState>, body: &Value) -> Result<Sound, (StatusCode
             .map(str::trim)
             .filter(|text| !text.is_empty())
     };
+    let check_sink = async {
+        let sinks = run_cmd(&pactl, &["list", "short", "sinks"], 4000)
+            .await
+            .map_err(|error| (StatusCode::BAD_GATEWAY, error))?
+            .0;
+        if !sinks
+            .lines()
+            .any(|line| line.split('\t').nth(1) == Some(&sink))
+        {
+            return Err((
+                StatusCode::CONFLICT,
+                format!("The virtual microphone {sink} is missing"),
+            ));
+        }
+        Ok(())
+    };
     let sound = match (given("file"), given("text")) {
         (Some(file), None) => {
             // A name alone is one in the folder.
@@ -750,6 +766,7 @@ async fn sound(state: &Arc<AppState>, body: &Value) -> Result<Sound, (StatusCode
             if !known || !file.is_file() {
                 return Err(bad("file must be an existing wav, ogg or flac file".into()));
             }
+            check_sink.await?;
             Sound {
                 file,
                 _spoken: None,
@@ -763,6 +780,7 @@ async fn sound(state: &Arc<AppState>, body: &Value) -> Result<Sound, (StatusCode
             }
             let command = speech_command
                 .ok_or_else(|| bad("text needs DISCORD_MCP_CALL_SPEECH_COMMAND".into()))?;
+            check_sink.await?;
             let spoken = speak(&command, text, dir)
                 .await
                 .map_err(|error| (StatusCode::BAD_GATEWAY, error))?;
@@ -773,19 +791,6 @@ async fn sound(state: &Arc<AppState>, body: &Value) -> Result<Sound, (StatusCode
         }
         _ => return Err(bad("Supply either file or text".into())),
     };
-    let sinks = run_cmd(&pactl, &["list", "short", "sinks"], 4000)
-        .await
-        .map_err(|error| (StatusCode::BAD_GATEWAY, error))?
-        .0;
-    if !sinks
-        .lines()
-        .any(|line| line.split('\t').nth(1) == Some(&sink))
-    {
-        return Err((
-            StatusCode::CONFLICT,
-            format!("The virtual microphone {sink} is missing"),
-        ));
-    }
     Ok(sound)
 }
 
